@@ -5,8 +5,12 @@ import sys
 import os
 import json
 
+
 from pathlib import Path
 from uuid import uuid4
+
+# Adição de Inteligência artificial para o assistente
+from intelligence import render_assistente
 
 # ==========================================
 # CONFIGURACOES
@@ -255,6 +259,12 @@ if pesquisar_btn:
         except Exception as erro:
             st.error(f"Erro durante a pesquisa: {erro}")
 
+
+# ==========================================
+# ASSISTENTE CIENTIFICO INTELIGENTE
+# ==========================================
+
+render_assistente(pesquisar=pesquisar, limite=limite, quantidade_pdfs=quantidade_pdfs)
 
 # ==========================================
 # INDICADORES
